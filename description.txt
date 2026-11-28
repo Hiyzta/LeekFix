@@ -1,0 +1,11 @@
+Sodium for Terraria is a client-side performance mod inspired by Sodium/Lithium for Minecraft.
+
+The goal is simple: keep Terraria's mechanics and game logic identical while reducing frame-time spikes, garbage-collection pressure, and avoidable per-frame work.
+
+Current early features (work in progress):
+- Configurable map-draw time budget, reducing the up-to-5ms/frame cost while exploring.
+- Faster world-save path (experimental, off by default) that removes one redundant full-size buffer copy while keeping the saved bytes identical.
+- Frame-time, GC and memory overlay / CSV logger for reproducible benchmarking.
+- Compatibility detection and logging for HighFPSSupport, Calamity, Thorium, Nitrate and other common mods.
+
+This mod is client-side only. It does not change world generation, RNG, combat, AI, drops, physics, or save data.

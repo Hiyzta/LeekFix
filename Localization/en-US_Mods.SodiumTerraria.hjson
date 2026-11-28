@@ -1,0 +1,85 @@
+Mods: {
+	SodiumTerraria: {
+		Configs: {
+			SodiumConfig: {
+				DisplayName: Sodium for Terraria
+
+				Headers: {
+					Performance: Performance
+					Diagnostics: Diagnostics
+				}
+
+				EnableMapBudget: {
+					Label: Map draw budget
+					Tooltip: Caps the time spent updating the minimap each frame while exploring. Lower values reduce frame-time spikes but make the map reveal more slowly. Does not affect gameplay.
+				}
+
+				MapDrawBudgetMs: {
+					Label: Map budget (ms)
+					Tooltip: Vanilla uses up to 5 ms per frame. 3 ms is a conservative default; 1 ms is the most aggressive.
+				}
+
+				EnableSaveGuard: {
+					Label: Faster world save (experimental)
+					Tooltip: Removes one redundant full-size memory copy when writing a world save. The saved bytes are unchanged. Requires a reload to toggle.
+				}
+
+				MetricsOverlay: {
+					Label: Show metrics overlay
+					Tooltip: Shows frame-time percentiles, update/draw/lighting time, GC counts and memory usage.
+				}
+
+				LogMetrics: {
+					Label: Log metrics to CSV
+					Tooltip: Writes a CSV under the tModLoader save directory for reproducible benchmarking.
+				}
+
+				MetricsLogIntervalSeconds: {
+					Label: Metrics log interval (seconds)
+					Tooltip: How often a CSV row is written.
+				}
+			}
+		}
+	}
+}
+
+Configs: {
+	SodiumConfig: {
+		DisplayName: Sodium Config
+
+		Headers: {
+			Performance: Performance Header
+			Diagnostics: Diagnostics Header
+		}
+
+		EnableMapBudget: {
+			Label: Enable Map Budget
+			Tooltip: ""
+		}
+
+		MapDrawBudgetMs: {
+			Label: Map Draw Budget Ms
+			Tooltip: ""
+		}
+
+		EnableSaveGuard: {
+			Label: Enable Save Guard
+			Tooltip: ""
+		}
+
+		MetricsOverlay: {
+			Label: Metrics Overlay
+			Tooltip: ""
+		}
+
+		LogMetrics: {
+			Label: Log Metrics
+			Tooltip: ""
+		}
+
+		MetricsLogIntervalSeconds: {
+			Label: Metrics Log Interval Seconds
+			Tooltip: ""
+		}
+	}
+}

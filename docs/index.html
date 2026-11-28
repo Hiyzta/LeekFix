@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sodium for Terraria — performance, without gameplay changes</title>
+  <meta name="description" content="A client-side performance mod for tModLoader 1.4.4. Fewer frame-time spikes, less GC pressure, identical mechanics.">
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">tModLoader 1.4.4 · client-side · early development</p>
+        <h1>Sodium<br><span>for Terraria</span></h1>
+        <p class="lede">
+          Faster, steadier frames without changing the game. No combat changes, no RNG changes,
+          no world-generation changes — just less avoidable work per frame.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/Hiyzta/SodiumTerraria">View on GitHub</a>
+          <a class="btn" href="https://github.com/Hiyzta/SodiumTerraria/releases">Download</a>
+        </div>
+        <p class="small">MIT licensed. Not affiliated with Re-Logic, tModLoader, or the Minecraft Sodium project.</p>
+      </div>
+      <div class="icon-card">
+        <img src="icon.png" width="512" height="512" alt="Sodium for Terraria icon">
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap">
+      <div class="status">
+        <span class="dot"></span>
+        <p><strong>Phase 2:</strong> measurement first, optimizations second. Features are individually toggleable and benchmarked before they ship.</p>
+      </div>
+    </section>
+
+    <section class="wrap section">
+      <h2>What it does</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>Map draw budget</h3>
+          <p>Vanilla can spend up to 5&nbsp;ms per frame updating the minimap while exploring. Sodium narrows that budget, smoothing exploration spikes. Visual only: the map catches up slightly more slowly.</p>
+          <span class="tag">on by default</span>
+        </article>
+        <article class="card">
+          <h3>SaveGuard</h3>
+          <p>Removes one redundant full-size memory copy in the world-save path, keeping the written bytes identical. Experimental and off by default until it has been validated on large modded worlds.</p>
+          <span class="tag muted">experimental · opt-in</span>
+        </article>
+        <article class="card">
+          <h3>Metrics overlay + CSV</h3>
+          <p>Frame-time percentiles, update/draw/lighting time, GC counts and memory usage. A/B the same scene with one toggle, then compare the log.</p>
+          <span class="tag muted">diagnostics</span>
+        </article>
+        <article class="card">
+          <h3>Compatibility logging</h3>
+          <p>Detects HighFPSSupport, Calamity, Thorium, Nitrate, NotQuiteNitrate, Lights and BetterZoom at startup so conflicts are visible before they become mysteries.</p>
+          <span class="tag muted">always on</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap section split">
+      <div>
+        <h2>Rules of the road</h2>
+        <ul class="checklist">
+          <li>Client-side only.</li>
+          <li>No changes to AI, damage, drops, physics, netcode or save data.</li>
+          <li>No RNG reordering. If an optimization could change an outcome, it does not ship.</li>
+          <li>Public tModLoader hooks first; detours and IL edits only when necessary and fail-closed.</li>
+          <li>Every feature is config-toggleable and measurable.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Compatibility</h2>
+        <table class="compat">
+          <tr><td>HighFPSSupport</td><td><span class="ok">target</span></td></tr>
+          <tr><td>Calamity</td><td><span class="ok">test matrix</span></td></tr>
+          <tr><td>Thorium</td><td><span class="ok">test matrix</span></td></tr>
+          <tr><td>Nitrate</td><td><span class="warn">not targeted</span></td></tr>
+          <tr><td>Multiplayer</td><td><span class="ok">client-only</span></td></tr>
+        </table>
+        <p class="small">Nitrate already occupies much of the tile/lighting space. Sodium is designed to complement a vanilla+HighFPSSupport setup, not to replace a full renderer rewrite.</p>
+      </div>
+    </section>
+
+    <section class="wrap section">
+      <h2>Install</h2>
+      <ol class="steps">
+        <li>Install <strong>tModLoader 1.4.4 stable</strong>.</li>
+        <li>Download the latest <code>.tmod</code> from <a href="https://github.com/Hiyzta/SodiumTerraria/releases">Releases</a>.</li>
+        <li>Put it in the tModLoader <code>Mods</code> folder and enable <strong>Sodium for Terraria</strong>.</li>
+        <li>Open the mod config. Turn on the overlay or CSV logger if you want numbers.</li>
+      </ol>
+      <p class="small">Building from source: open <code>ModSources/SodiumTerraria</code> and run <code>dotnet build -c Release</code>.</p>
+    </section>
+
+    <section class="wrap section">
+      <h2>Roadmap</h2>
+      <ul class="roadmap">
+        <li class="done">Project scaffold, config, compatibility detection</li>
+        <li class="done">Map-draw budget</li>
+        <li class="done">Metrics overlay and CSV logger</li>
+        <li>Validate SaveGuard on large Calamity/Thorium worlds</li>
+        <li>Allocation/GC cleanup beyond save buffers</li>
+        <li>Adaptive parallelism for low-core systems</li>
+        <li>Optional tile/lighting work — only after benchmarks and compatibility review</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <p>© 2026 Hiyzta · MIT</p>
+      <p>
+        <a href="https://github.com/Hiyzta/SodiumTerraria">GitHub</a> ·
+        <a href="https://github.com/Hiyzta/SodiumTerraria/issues">Issues</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
