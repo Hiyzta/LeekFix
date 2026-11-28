@@ -86,6 +86,20 @@ Adopt the *ideas*, not the code:
    Thorium, HighFPSSupport and modded tiles is better than a faster one that creates visual bugs
    and crashes.
 
+## What LeekFix has implemented so far
+
+- **`FastMapSectionSystem`** replaces Nitrate's asynchronous SceneMetrics shortcut with a
+  main-thread-safe parallel map-section colour conversion. Same pixels, no stale gameplay data.
+- **`VanillaTileCacheSystem`** is the compatibility-first version of the chunk-cache idea: at
+  exactly 1.0× zoom it selects tModLoader's existing cached tile path instead of replacing tile
+  drawing with a custom renderer. No modded-tile hook bypass, no custom lightmap shader.
+- **`PhaseMetricsSystem`** records per-phase update times so the next optimization is chosen from
+  data, not guesswork.
+- SaveGuard, map budget and optional low-latency GC are independent experiments.
+
+The full static-tile chunk cache is the long-term target, but it must preserve mod tile hooks and
+lighting exactly before it can be enabled by default.
+
 ## LeekFix's current answer
 
 LeekFix is deliberately **not** a Nitrate clone. It starts with the unclaimed, low-risk wins:
