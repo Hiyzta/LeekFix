@@ -23,6 +23,9 @@ public sealed class LeekConfig : ModConfig
     public bool EnableParallelMapSections { get; set; } = true;
 
     [DefaultValue(false)]
+    public bool UseVanillaTileCacheAtMinZoom { get; set; }
+
+    [DefaultValue(false)]
     public bool EnableSaveGuard { get; set; }
 
     [Header("Diagnostics")]
@@ -44,5 +47,6 @@ public sealed class LeekConfig : ModConfig
     public override void OnChanged()
     {
         MapBudgetSystem.Refresh();
+        VanillaTileCacheSystem.Refresh();
     }
 }

@@ -24,6 +24,11 @@ Mods: {
 					Tooltip: Converts each 200x150 map section on worker threads, then uploads/draws on the main thread. Map pixels are unchanged.
 				}
 
+				UseVanillaTileCacheAtMinZoom: {
+					Label: Use vanilla tile cache at 1.0x zoom (visual)
+					Tooltip: At exactly 1.0x zoom, forces tModLoader's existing cached tile path instead of redrawing every tile each frame. Tile layers update every 4 draws (about 15 Hz at 60 FPS); entities and UI stay at full rate. Visual refresh-rate change, no gameplay change. Off by default.
+				}
+
 				EnableSaveGuard: {
 					Label: SaveGuard (experimental)
 					Tooltip: Removes one redundant full-size memory copy when writing a world save. The saved bytes are unchanged, but save-time gains are still being benchmarked. Off by default; requires a reload to toggle.
