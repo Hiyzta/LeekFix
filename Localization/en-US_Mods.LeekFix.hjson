@@ -1,8 +1,8 @@
 Mods: {
-	SodiumTerraria: {
+	LeekFix: {
 		Configs: {
-			SodiumConfig: {
-				DisplayName: Sodium for Terraria
+			LeekConfig: {
+				DisplayName: LeekFix
 
 				Headers: {
 					Performance: Performance

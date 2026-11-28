@@ -1,4 +1,4 @@
-Sodium for Terraria is a client-side performance mod inspired by Sodium/Lithium for Minecraft.
+LeekFix is a client-side performance mod inspired by Sodium/Lithium for Minecraft.
 
 The goal is simple: keep Terraria's mechanics and game logic identical while reducing frame-time spikes, garbage-collection pressure, and avoidable per-frame work.
 

@@ -1,17 +1,41 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0b1220"/>
-      <stop offset="1" stop-color="#12233a"/>
+      <stop offset="0" stop-color="#08130f"/>
+      <stop offset="1" stop-color="#10251c"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0" y1="1" x2="0.4" y2="0">
+      <stop offset="0" stop-color="#1f8f5c"/>
+      <stop offset="1" stop-color="#8ff0a8"/>
+    </linearGradient>
+    <linearGradient id="bulb" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7ffe7"/>
+      <stop offset="1" stop-color="#c8e7b0"/>
     </linearGradient>
     <linearGradient id="bolt" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#8affea"/>
-      <stop offset="1" stop-color="#20c9a8"/>
+      <stop offset="0" stop-color="#b8fff1"/>
+      <stop offset="1" stop-color="#2be0b4"/>
     </linearGradient>
   </defs>
   <rect width="512" height="512" rx="112" fill="url(#bg)"/>
-  <circle cx="256" cy="256" r="188" fill="none" stroke="#1d3b58" stroke-width="10"/>
-  <path d="M152 166h176l-70 82h92L198 390l40-116H136z" fill="url(#bolt)"/>
-  <path d="M92 232h54M86 264h42M96 296h38" stroke="#59f2d0" stroke-width="14" stroke-linecap="round" opacity="0.55"/>
-  <path d="M366 232h54M384 264h42M378 296h38" stroke="#59f2d0" stroke-width="14" stroke-linecap="round" opacity="0.55"/>
+  <circle cx="256" cy="256" r="188" fill="none" stroke="#1c4432" stroke-width="10"/>
+
+  <!-- leek leaves -->
+  <path d="M226 268 C210 208 176 164 142 142 C178 142 218 174 238 222 Z" fill="url(#leaf)"/>
+  <path d="M256 258 C254 186 240 128 220 92 C262 110 288 166 286 236 Z" fill="url(#leaf)"/>
+  <path d="M286 266 C302 204 332 158 372 132 C348 184 326 228 308 268 Z" fill="url(#leaf)"/>
+
+  <!-- bulb / stalk -->
+  <path d="M216 258 C216 234 232 218 256 218 C280 218 296 234 296 258 L296 306 C296 352 278 382 256 396 C234 382 216 352 216 306 Z" fill="url(#bulb)"/>
+  <path d="M232 300 C232 336 244 360 256 372 C268 360 280 336 280 300 Z" fill="#eaffd5" opacity="0.55"/>
+
+  <!-- roots -->
+  <path d="M240 390 C232 410 226 420 216 430 M256 396 C256 416 254 428 252 442 M272 390 C282 410 290 420 300 428" stroke="#d8f3c0" stroke-width="10" stroke-linecap="round" fill="none" opacity="0.8"/>
+
+  <!-- speed lines -->
+  <path d="M92 220h58M84 256h44M96 292h38" stroke="#4de3c1" stroke-width="14" stroke-linecap="round" opacity="0.6"/>
+  <path d="M370 220h50M384 256h42M376 292h38" stroke="#4de3c1" stroke-width="14" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- fix spark -->
+  <path d="M352 170l-22 38h26l-18 40 44-48h-26z" fill="url(#bolt)"/>
 </svg>

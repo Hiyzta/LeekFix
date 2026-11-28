@@ -1,11 +1,11 @@
 using Terraria.ModLoader;
-using SodiumTerraria.Systems;
+using LeekFix.Systems;
 
-namespace SodiumTerraria;
+namespace LeekFix;
 
-public sealed class SodiumTerraria : Mod
+public sealed class LeekFixMod : Mod
 {
-    public static SodiumTerraria Instance { get; private set; } = null!;
+    public static LeekFixMod Instance { get; private set; } = null!;
 
     public override void Load()
     {

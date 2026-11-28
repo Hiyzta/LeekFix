@@ -1,13 +1,13 @@
-# Sodium for Terraria
+# LeekFix
 
 A client-side performance mod for **tModLoader 1.4.4**, inspired by Sodium/Lithium for Minecraft.
 The goal is identical game mechanics with fewer frame-time spikes, less GC pressure, and less
 avoidable per-frame work.
 
 > **Status: early Phase 2 development.** The mod is usable for testing, but not yet a finished
-> "Sodium for Terraria". Features are individually toggleable and measured.
+> a finished LeekFix. Features are individually toggleable and measured.
 
-[Website](https://hiyzta.github.io/SodiumTerraria/) · [Report an issue](https://github.com/Hiyzta/SodiumTerraria/issues)
+[Website](https://hiyzta.github.io/LeekFix/) · [Report an issue](https://github.com/Hiyzta/LeekFix/issues)
 
 ## Current features
 
@@ -55,7 +55,7 @@ The packaged `.tmod` is written to the tModLoader `Mods` folder.
 
 1. Install tModLoader 1.4.4 stable.
 2. Download the latest `.tmod` from Releases (or build from source).
-3. Drop it into `Mods/` and enable **Sodium for Terraria** in the Mods menu.
+3. Drop it into `Mods/` and enable **LeekFix** in the Mods menu.
 4. Open the mod config and enable the metrics overlay/logger if you want to benchmark.
 
 ## Roadmap

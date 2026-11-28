@@ -10,9 +10,9 @@ using Terraria;
 using Terraria.GameContent;
 using Terraria.ModLoader;
 using Terraria.UI;
-using SodiumTerraria.Config;
+using LeekFix.Config;
 
-namespace SodiumTerraria.Systems;
+namespace LeekFix.Systems;
 
 /// <summary>
 /// Lightweight frame-time/GC/memory telemetry. It is intentionally independent
@@ -65,14 +65,14 @@ public sealed class MetricsSystem : ModSystem
 
     public override void ModifyInterfaceLayers(List<GameInterfaceLayer> layers)
     {
-        SodiumConfig? cfg = SodiumConfig.Instance;
+        LeekConfig? cfg = LeekConfig.Instance;
         if (cfg is null || !cfg.MetricsOverlay || Main.dedServ || Main.gameMenu)
         {
             return;
         }
 
         layers.Add(new LegacyGameInterfaceLayer(
-            "SodiumTerraria: Metrics",
+            "LeekFix: Metrics",
             DrawOverlay,
             InterfaceScaleType.UI));
     }
@@ -94,7 +94,7 @@ public sealed class MetricsSystem : ModSystem
             UpdateDisplay();
         }
 
-        SodiumConfig? cfg = SodiumConfig.Instance;
+        LeekConfig? cfg = LeekConfig.Instance;
         if (cfg is not null && cfg.LogMetrics)
         {
             int interval = Math.Clamp(cfg.MetricsLogIntervalSeconds, 1, 60) * 1000;
@@ -159,7 +159,7 @@ public sealed class MetricsSystem : ModSystem
         double gcPauseMs = GC.GetTotalPauseDuration().TotalMilliseconds;
 
         TextBuilder.Clear();
-        TextBuilder.Append("Sodium  ");
+        TextBuilder.Append("LeekFix  ");
         TextBuilder.Append("FPS ").Append((1000.0 / average).ToString("F0"));
         TextBuilder.Append("  avg ").Append(average.ToString("F2")).Append("ms");
         TextBuilder.Append("  p95 ").Append(_p95.ToString("F2")).Append("ms");
@@ -211,7 +211,7 @@ public sealed class MetricsSystem : ModSystem
 
         try
         {
-            _logPath ??= Path.Combine(Main.SavePath, "SodiumTerraria", "metrics.csv");
+            _logPath ??= Path.Combine(Main.SavePath, "LeekFix", "metrics.csv");
             string? directory = Path.GetDirectoryName(_logPath);
             if (directory is not null)
             {
@@ -251,7 +251,7 @@ public sealed class MetricsSystem : ModSystem
         }
         catch (Exception e)
         {
-            SodiumTerraria.Instance?.Logger.Warn($"Metrics log failed: {e.GetType().Name}: {e.Message}");
+            LeekFixMod.Instance?.Logger.Warn($"Metrics log failed: {e.GetType().Name}: {e.Message}");
         }
     }
 }

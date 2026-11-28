@@ -1,4 +1,4 @@
-# Benchmarking Sodium for Terraria
+# Benchmarking LeekFix
 
 The goal is to make every optimization independently measurable. Do not benchmark the main
 playthrough; use an isolated tModLoader save directory.
@@ -6,11 +6,11 @@ playthrough; use an isolated tModLoader save directory.
 ## 1. Create an isolated profile
 
 ```bash
-TEST="$HOME/SodiumTerraria-Test"
+TEST="$HOME/LeekFix-Test"
 mkdir -p "$TEST/tModLoader/Mods" "$TEST/tModLoader/Worlds" "$TEST/tModLoader/Players"
 cp -a "$HOME/.local/share/Terraria/tModLoader/ModConfigs" "$TEST/tModLoader/"
 cp "$HOME/.local/share/Terraria/tModLoader/config.json" "$TEST/tModLoader/"
-cp "$HOME/.local/share/Terraria/tModLoader/Mods/SodiumTerraria.tmod" "$TEST/tModLoader/Mods/"
+cp "$HOME/.local/share/Terraria/tModLoader/Mods/LeekFix.tmod" "$TEST/tModLoader/Mods/"
 ```
 
 Create `"$TEST/tModLoader/Mods/enabled.json"` with the mods you want to test. Keep a copy of
@@ -26,8 +26,8 @@ cd "$HOME/.local/share/Steam/steamapps/common/tModLoader"
 dotnet tModLoader.dll -server -nosteam \
   -steamworkshopfolder "$HOME/.local/share/Steam/steamapps/workshop" \
   -savedirectory "$TEST" \
-  -world "$TEST/tModLoader/Worlds/SodiumBench.wld" \
-  -autocreate 1 -worldname SodiumBench -port 7778
+  -world "$TEST/tModLoader/Worlds/LeekBench.wld" \
+  -autocreate 1 -worldname LeekBench -port 7778
 ```
 
 Copy a player file into `"$TEST/tModLoader/Players/"` (a disposable copy, never the original).
@@ -37,7 +37,7 @@ Copy a player file into `"$TEST/tModLoader/Players/"` (a disposable copy, never 
 ```bash
 steam -applaunch 1281930 \
   -savedirectory "$TEST" \
-  -skipselect "SodiumTester:SodiumBench"
+  -skipselect "LeekTester:LeekBench"
 ```
 
 `-skipselect "PlayerName:WorldName"` is handled by tModLoader's launch initializer and loads
@@ -45,10 +45,10 @@ the selected player/world automatically.
 
 ## 4. Measure
 
-Enable **Metrics overlay** and **Log metrics to CSV** in the Sodium config. The CSV is written to:
+Enable **Metrics overlay** and **Log metrics to CSV** in the LeekFix config. The CSV is written to:
 
 ```
-<Saves>/SodiumTerraria/metrics.csv
+<Saves>/LeekFix/metrics.csv
 ```
 
 Columns: FPS, average/p95/p99/max frame time, update/draw/lighting time, GC gen0/1/2,

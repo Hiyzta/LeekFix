@@ -1,5 +1,5 @@
-displayName = Sodium for Terraria
+displayName = LeekFix
 author = Hiyzta
 version = 0.1.0
 side = Client
-homepage = https://github.com/Hiyzta/SodiumTerraria
+homepage = https://github.com/Hiyzta/LeekFix

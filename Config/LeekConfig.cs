@@ -1,13 +1,13 @@
 using System.ComponentModel;
 using Terraria.ModLoader.Config;
 using Terraria.ModLoader;
-using SodiumTerraria.Systems;
+using LeekFix.Systems;
 
-namespace SodiumTerraria.Config;
+namespace LeekFix.Config;
 
-public sealed class SodiumConfig : ModConfig
+public sealed class LeekConfig : ModConfig
 {
-    public static SodiumConfig? Instance { get; private set; }
+    public static LeekConfig? Instance { get; private set; }
 
     public override ConfigScope Mode => ConfigScope.ClientSide;
 

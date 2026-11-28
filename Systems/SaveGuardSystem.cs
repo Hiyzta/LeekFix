@@ -7,9 +7,9 @@ using Mono.Cecil.Cil;
 using MonoMod.Cil;
 using Terraria.IO;
 using Terraria.ModLoader;
-using SodiumTerraria.Config;
+using LeekFix.Config;
 
-namespace SodiumTerraria.Systems;
+namespace LeekFix.Systems;
 
 /// <summary>
 /// Small, byte-identical save-path optimization.
@@ -29,7 +29,7 @@ public sealed class SaveGuardSystem : ModSystem
 
     public override void PostSetupContent()
     {
-        if (SodiumConfig.Instance?.EnableSaveGuard != true)
+        if (LeekConfig.Instance?.EnableSaveGuard != true)
         {
             return;
         }
@@ -150,6 +150,6 @@ public sealed class SaveGuardSystem : ModSystem
 
     private static void Log(string message)
     {
-        SodiumTerraria.Instance?.Logger.Info(message);
+        LeekFixMod.Instance?.Logger.Info(message);
     }
 }

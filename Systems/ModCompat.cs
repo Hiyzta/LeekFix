@@ -1,7 +1,7 @@
 using System;
 using Terraria.ModLoader;
 
-namespace SodiumTerraria.Systems;
+namespace LeekFix.Systems;
 
 public static class ModCompat
 {

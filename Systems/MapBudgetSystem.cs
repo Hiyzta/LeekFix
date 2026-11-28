@@ -4,9 +4,9 @@ using Mono.Cecil.Cil;
 using MonoMod.Cil;
 using Terraria;
 using Terraria.ModLoader;
-using SodiumTerraria.Config;
+using LeekFix.Config;
 
-namespace SodiumTerraria.Systems;
+namespace LeekFix.Systems;
 
 /// <summary>
 /// Narrows the hard-coded 5 ms/frame map-drawing budget in Main.DoDraw.
@@ -21,7 +21,7 @@ public sealed class MapBudgetSystem : ModSystem
 
     public static void Refresh()
     {
-        SodiumConfig? cfg = SodiumConfig.Instance;
+        LeekConfig? cfg = LeekConfig.Instance;
         int desired = cfg is null || !cfg.EnableMapBudget || cfg.MapDrawBudgetMs >= 5
             ? -1
             : Math.Clamp(cfg.MapDrawBudgetMs, 1, 4);
@@ -104,6 +104,6 @@ public sealed class MapBudgetSystem : ModSystem
 
     private static void Log(string message)
     {
-        SodiumTerraria.Instance?.Logger.Info(message);
+        LeekFixMod.Instance?.Logger.Info(message);
     }
 }
