@@ -20,6 +20,7 @@ avoidable per-frame work.
   existing cached tile path instead of redrawing every tile every frame. Tile layers update
   every 4 draws (≈15 Hz at 60 FPS); entities/UI stay at full rate. Visual refresh-rate
   trade-off, no gameplay change.
+- **Low-latency GC (experimental, off by default)** — optional `SustainedLowLatency` GC while in a world. May reduce full-collection pauses, but can increase memory use; test with the metrics overlay.
 - **SaveGuard (experimental, off by default)** — removes one redundant full-size
   `MemoryStream.ToArray()` copy in the world-save path. The saved bytes are unchanged.
   Enable it after reading the config warning; it requires a reload to toggle.

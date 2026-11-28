@@ -6,7 +6,7 @@ Current early features (work in progress):
 - Configurable map-draw time budget, reducing the up-to-5ms/frame cost while exploring.
 - Parallel map-section colour conversion (map pixels unchanged).
 - Optional use of tModLoader's cached tile path at exactly 1.0x zoom (visual refresh-rate trade-off).
-- Experimental save-path buffer reduction, off by default.
+- Experimental save-path buffer reduction and low-latency GC, both off by default.
 - Frame-time, GC, memory and per-phase update telemetry for reproducible benchmarking.
 - Compatibility detection and logging for HighFPSSupport, Calamity, Thorium, Nitrate and other common mods.
 
