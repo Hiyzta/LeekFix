@@ -7,9 +7,14 @@
 - tModLoader `1.4.4.9+2026.09.3.1` (stable), .NET 8, FNA3D/OpenGL
 - Intel i7-7500U (2C/4T), Intel HD 620, 7.2 GB RAM + 7.2 GB zram swap, 1366×768 @ 60 Hz
 - Test profile: `~/LeekFix-Test`
-- Mods: Calamity 2.2.4, Calamity Music, CalValEX, Thorium 1.7.2.8, HighFPSSupport 0.6.6.5,
-  Nitrate 0.4.2, NotQuiteNitrate 1.0.9.1, Lights, BetterZoom, MagicStorage, Cheat Sheet 0.7.8.1,
-  LeekFix 0.2.0, and the rest of the normal pack.
+- Initial pass mods: Calamity 2.2.4, Calamity Music, CalValEX, Thorium 1.7.2.8,
+  HighFPSSupport 0.6.6.5, Nitrate 0.4.2, NotQuiteNitrate 1.0.9.1, Lights, BetterZoom,
+  MagicStorage, Cheat Sheet 0.7.8.1, LeekFix 0.2.0, and the rest of the normal pack.
+- For the second pass, **Nitrate, NotQuiteNitrate, Daybreak, Thorium and OreExcavator were
+  disabled** in the test profile so LeekFix could be measured without other optimizers and
+  without a mod that crashed on missing keybinds. OreExcavator was removed after a
+  `ModKeybind.GetAssignedKeys` crash; this is an OreExcavator/keybind-profile issue, not a
+  LeekFix issue.
 - World: `LeekBench` (4200×1200, generated with the modpack)
 - Player: `LeekTester` (copy of an existing player, separate file)
 
