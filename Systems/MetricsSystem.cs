@@ -169,6 +169,14 @@ public sealed class MetricsSystem : ModSystem
         TextBuilder.Append("  draw ").Append(drawMs.ToString("F2")).Append("ms");
         TextBuilder.Append("  light ").Append(lightingMs.ToString("F2")).Append("ms");
         TextBuilder.Append("  gfx ").Append((Main.gfxQuality * 100f).ToString("F0")).Append("%\n");
+        TextBuilder.Append("phases: players ").Append(PhaseMetricsSystem.PlayersMs.ToString("F2"));
+        TextBuilder.Append("  npc ").Append(PhaseMetricsSystem.NpcsMs.ToString("F2"));
+        TextBuilder.Append("  gore ").Append(PhaseMetricsSystem.GoresMs.ToString("F2"));
+        TextBuilder.Append("  proj ").Append(PhaseMetricsSystem.ProjectilesMs.ToString("F2"));
+        TextBuilder.Append("  item ").Append(PhaseMetricsSystem.ItemsMs.ToString("F2"));
+        TextBuilder.Append("  dust ").Append(PhaseMetricsSystem.DustsMs.ToString("F2"));
+        TextBuilder.Append("  time ").Append(PhaseMetricsSystem.TimeMs.ToString("F2"));
+        TextBuilder.Append("  world ").Append(PhaseMetricsSystem.WorldMs.ToString("F2")).Append("ms\n");
         TextBuilder.Append("GC ").Append(gen0).Append('/').Append(gen1).Append('/').Append(gen2);
         TextBuilder.Append("  pause ").Append(gcPauseMs.ToString("F1")).Append("ms");
         TextBuilder.Append("  alloc ").Append((allocated / 1048576.0).ToString("F0")).Append("MB");
@@ -224,7 +232,7 @@ public sealed class MetricsSystem : ModSystem
                 if (!File.Exists(_logPath))
                 {
                     File.AppendAllText(_logPath,
-                        "time,fps,avg_ms,p95_ms,p99_ms,max_ms,update_ms,draw_ms,light_ms,gen0,gen1,gen2,gc_pause_ms,alloc_mb_per_s,heap_mb,ws_mb,gfx_quality\n");
+                        "time,fps,avg_ms,p95_ms,p99_ms,max_ms,update_ms,draw_ms,light_ms,players_ms,npc_ms,gore_ms,proj_ms,item_ms,dust_ms,time_ms,world_ms,gen0,gen1,gen2,gc_pause_ms,alloc_mb_per_s,heap_mb,ws_mb,gfx_quality\n");
                 }
             }
 
@@ -244,6 +252,9 @@ public sealed class MetricsSystem : ModSystem
             string line =
                 $"{DateTime.Now:O},{1000.0 / average:F1},{average:F3},{_p95:F3},{_p99:F3},{_sampleMax:F3}," +
                 $"{Main.upTimer:F3},{TimeLogger.GetDrawTotal():F3},{TimeLogger.GetLightingTotal():F3}," +
+                $"{PhaseMetricsSystem.PlayersMs:F3},{PhaseMetricsSystem.NpcsMs:F3},{PhaseMetricsSystem.GoresMs:F3}," +
+                $"{PhaseMetricsSystem.ProjectilesMs:F3},{PhaseMetricsSystem.ItemsMs:F3},{PhaseMetricsSystem.DustsMs:F3}," +
+                $"{PhaseMetricsSystem.TimeMs:F3},{PhaseMetricsSystem.WorldMs:F3}," +
                 $"{GC.CollectionCount(0)},{GC.CollectionCount(1)},{GC.CollectionCount(2)}," +
                 $"{gcPauseMs:F1},{allocMbPerSecond:F3},{heap / 1048576.0:F1},{workingSet / 1048576.0:F1},{Main.gfxQuality:F3}\n";
 

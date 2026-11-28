@@ -7,7 +7,7 @@ avoidable per-frame work.
 > **Status: early Phase 2 development.** The mod is usable for testing, but not yet a finished
 > a finished LeekFix. Features are individually toggleable and measured.
 
-[Website](https://hiyzta.github.io/LeekFix/) · [Report an issue](https://github.com/Hiyzta/LeekFix/issues)
+[Website](https://hiyzta.github.io/LeekFix/) · [Report an issue](https://github.com/Hiyzta/LeekFix/issues) · [Nitrate analysis](NITRATE_ANALYSIS.md)
 
 ## Current features
 
@@ -18,7 +18,8 @@ avoidable per-frame work.
   `MemoryStream.ToArray()` copy in the world-save path. The saved bytes are unchanged.
   Enable it after reading the config warning; it requires a reload to toggle.
 - **Metrics overlay / CSV logger** — frame-time percentiles, update/draw/lighting time,
-  GC counts and memory usage. Intended for reproducible A/B benchmarks.
+  per-phase update timing (players, NPCs, gore, projectiles, items, dust, time, world),
+  GC counts/GC pause and memory usage. Intended for reproducible A/B benchmarks.
 - **Compatibility logging** — detects HighFPSSupport, Calamity, Thorium, Nitrate,
   NotQuiteNitrate, Lights and BetterZoom at startup.
 
