@@ -4,8 +4,10 @@ The goal is simple: keep Terraria's mechanics and game logic identical while red
 
 Current early features (work in progress):
 - Configurable map-draw time budget, reducing the up-to-5ms/frame cost while exploring.
-- Faster world-save path (experimental, off by default) that removes one redundant full-size buffer copy; saved bytes are unchanged, but real-world save-time gains are still being benchmarked.
-- Frame-time, GC and memory overlay / CSV logger for reproducible benchmarking.
+- Parallel map-section colour conversion (map pixels unchanged).
+- Optional use of tModLoader's cached tile path at exactly 1.0x zoom (visual refresh-rate trade-off).
+- Experimental save-path buffer reduction, off by default.
+- Frame-time, GC, memory and per-phase update telemetry for reproducible benchmarking.
 - Compatibility detection and logging for HighFPSSupport, Calamity, Thorium, Nitrate and other common mods.
 
 This mod is client-side only. It does not change world generation, RNG, combat, AI, drops, physics, or save data.

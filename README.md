@@ -14,6 +14,12 @@ avoidable per-frame work.
 - **Map draw budget** — narrows vanilla's hard-coded 5 ms/frame minimap update budget.
   This is visual-only: the map reveals slightly more slowly while exploring, with fewer
   frame-time spikes.
+- **Parallel map sections** — converts each 200×150 map section's 30k colours on worker
+  threads, then uploads/draws on the main thread. Map pixels are unchanged.
+- **Vanilla tile cache at 1.0× zoom (opt-in)** — at exactly 1.0× zoom, use tModLoader's
+  existing cached tile path instead of redrawing every tile every frame. Tile layers update
+  every 4 draws (≈15 Hz at 60 FPS); entities/UI stay at full rate. Visual refresh-rate
+  trade-off, no gameplay change.
 - **SaveGuard (experimental, off by default)** — removes one redundant full-size
   `MemoryStream.ToArray()` copy in the world-save path. The saved bytes are unchanged.
   Enable it after reading the config warning; it requires a reload to toggle.
@@ -63,7 +69,10 @@ The packaged `.tmod` is written to the tModLoader `Mods` folder.
 
 - [x] Project scaffold, config, compatibility detection
 - [x] Map-draw budget
-- [x] Metrics overlay/CSV logger
+- [x] Parallel map-section colour conversion
+- [x] Per-phase update / GC / memory telemetry
+- [ ] Client validation of parallel map sections
+- [ ] Opt-in vanilla tile cache verification at 1.0×
 - [ ] Validate/finish SaveGuard on large Calamity/Thorium worlds
 - [ ] Allocation/GC cleanup beyond save buffers
 - [ ] Adaptive parallelism for low-core systems

@@ -47,13 +47,23 @@
           <span class="tag">on by default</span>
         </article>
         <article class="card">
+          <h3>Parallel map sections</h3>
+          <p>Converts a 200×150 map section's 30,000 colours on worker threads, then uploads on the main thread. Same map pixels, shorter main-thread work inside the map budget.</p>
+          <span class="tag">on by default</span>
+        </article>
+        <article class="card">
+          <h3>Vanilla tile cache (opt-in)</h3>
+          <p>At exactly 1.0× zoom, use tModLoader's existing four-draw cached tile path instead of redrawing every tile each frame. Tile layers update at ≈15&nbsp;Hz; entities/UI stay full rate. A visible refresh-rate trade-off.</p>
+          <span class="tag muted">visual · opt-in</span>
+        </article>
+        <article class="card">
           <h3>SaveGuard</h3>
           <p>Removes one redundant full-size memory copy in the world-save path, keeping the written bytes identical. Experimental and off by default until it has been validated on large modded worlds.</p>
           <span class="tag muted">experimental · opt-in</span>
         </article>
         <article class="card">
           <h3>Metrics overlay + CSV</h3>
-          <p>Frame-time percentiles, update/draw/lighting time, GC counts and memory usage. A/B the same scene with one toggle, then compare the log.</p>
+          <p>Frame-time percentiles, per-phase update timing, update/draw/lighting time, GC counts/GC pause and memory usage. A/B the same scene with one toggle, then compare the log.</p>
           <span class="tag muted">diagnostics</span>
         </article>
         <article class="card">
