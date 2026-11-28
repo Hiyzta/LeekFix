@@ -43,6 +43,12 @@ steam -applaunch 1281930 \
 `-skipselect "PlayerName:WorldName"` is handled by tModLoader's launch initializer and loads
 the selected player/world automatically.
 
+## 3b. Cheat Sheet (optional)
+
+The disposable profile can enable **Cheat Sheet** (Workshop ID `2563784437`) for its item/NPC
+browser. Press `K` in-game to open it. Use it to spawn a controlled number of entities/items,
+then measure the same scene with and without a LeekFix feature.
+
 ## 4. Measure
 
 Enable **Metrics overlay** and **Log metrics to CSV** in the LeekFix config. The CSV is written to:
