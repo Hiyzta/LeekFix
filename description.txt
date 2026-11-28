@@ -4,7 +4,7 @@ The goal is simple: keep Terraria's mechanics and game logic identical while red
 
 Current early features (work in progress):
 - Configurable map-draw time budget, reducing the up-to-5ms/frame cost while exploring.
-- Faster world-save path (experimental, off by default) that removes one redundant full-size buffer copy while keeping the saved bytes identical.
+- Faster world-save path (experimental, off by default) that removes one redundant full-size buffer copy; saved bytes are unchanged, but real-world save-time gains are still being benchmarked.
 - Frame-time, GC and memory overlay / CSV logger for reproducible benchmarking.
 - Compatibility detection and logging for HighFPSSupport, Calamity, Thorium, Nitrate and other common mods.
 
