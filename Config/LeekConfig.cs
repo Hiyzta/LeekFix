@@ -28,6 +28,9 @@ public sealed class LeekConfig : ModConfig
     [DefaultValue(false)]
     public bool EnableSaveGuard { get; set; }
 
+    [DefaultValue(false)]
+    public bool UseLowLatencyGc { get; set; }
+
     [Header("Diagnostics")]
     [DefaultValue(false)]
     public bool MetricsOverlay { get; set; }

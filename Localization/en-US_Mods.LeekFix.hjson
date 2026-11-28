@@ -34,6 +34,11 @@ Mods: {
 					Tooltip: Removes one redundant full-size memory copy when writing a world save. The saved bytes are unchanged, but save-time gains are still being benchmarked. Off by default; requires a reload to toggle.
 				}
 
+				UseLowLatencyGc: {
+					Label: Low-latency GC (experimental)
+					Tooltip: Uses SustainedLowLatency GC while in a world to reduce full-collection pauses. May increase memory use; risky on low-RAM systems. Off by default. Toggle between worlds.
+				}
+
 				MetricsOverlay: {
 					Label: Show metrics overlay
 					Tooltip: Shows frame-time percentiles, update/draw/lighting time, GC counts and memory usage.
