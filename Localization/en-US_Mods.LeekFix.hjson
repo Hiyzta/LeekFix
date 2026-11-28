@@ -19,6 +19,11 @@ Mods: {
 					Tooltip: Vanilla uses up to 5 ms per frame. 3 ms is a conservative default; 1 ms is the most aggressive.
 				}
 
+				EnableParallelMapSections: {
+					Label: Parallel map section colours
+					Tooltip: Converts each 200x150 map section on worker threads, then uploads/draws on the main thread. Map pixels are unchanged.
+				}
+
 				EnableSaveGuard: {
 					Label: SaveGuard (experimental)
 					Tooltip: Removes one redundant full-size memory copy when writing a world save. The saved bytes are unchanged, but save-time gains are still being benchmarked. Off by default; requires a reload to toggle.
@@ -39,6 +44,52 @@ Mods: {
 					Tooltip: How often a CSV row is written.
 				}
 			}
+		}
+	}
+}
+
+Configs: {
+	LeekConfig: {
+		DisplayName: Leek Config
+
+		Headers: {
+			Performance: Performance Header
+			Diagnostics: Diagnostics Header
+		}
+
+		EnableMapBudget: {
+			Label: Enable Map Budget
+			Tooltip: ""
+		}
+
+		MapDrawBudgetMs: {
+			Label: Map Draw Budget Ms
+			Tooltip: ""
+		}
+
+		EnableParallelMapSections: {
+			Label: Enable Parallel Map Sections
+			Tooltip: ""
+		}
+
+		EnableSaveGuard: {
+			Label: Enable Save Guard
+			Tooltip: ""
+		}
+
+		MetricsOverlay: {
+			Label: Metrics Overlay
+			Tooltip: ""
+		}
+
+		LogMetrics: {
+			Label: Log Metrics
+			Tooltip: ""
+		}
+
+		MetricsLogIntervalSeconds: {
+			Label: Metrics Log Interval Seconds
+			Tooltip: ""
 		}
 	}
 }

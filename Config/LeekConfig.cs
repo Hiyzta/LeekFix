@@ -19,6 +19,9 @@ public sealed class LeekConfig : ModConfig
     [DefaultValue(3)]
     public int MapDrawBudgetMs { get; set; } = 3;
 
+    [DefaultValue(true)]
+    public bool EnableParallelMapSections { get; set; } = true;
+
     [DefaultValue(false)]
     public bool EnableSaveGuard { get; set; }
 
