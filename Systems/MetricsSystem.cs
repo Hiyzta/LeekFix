@@ -156,6 +156,7 @@ public sealed class MetricsSystem : ModSystem
         long allocated = GC.GetTotalAllocatedBytes(precise: true);
         long heap = GC.GetGCMemoryInfo().HeapSizeBytes;
         long workingSet = Process.GetCurrentProcess().WorkingSet64;
+        double gcPauseMs = GC.GetTotalPauseDuration().TotalMilliseconds;
 
         TextBuilder.Clear();
         TextBuilder.Append("Sodium  ");
@@ -169,6 +170,7 @@ public sealed class MetricsSystem : ModSystem
         TextBuilder.Append("  light ").Append(lightingMs.ToString("F2")).Append("ms");
         TextBuilder.Append("  gfx ").Append((Main.gfxQuality * 100f).ToString("F0")).Append("%\n");
         TextBuilder.Append("GC ").Append(gen0).Append('/').Append(gen1).Append('/').Append(gen2);
+        TextBuilder.Append("  pause ").Append(gcPauseMs.ToString("F1")).Append("ms");
         TextBuilder.Append("  alloc ").Append((allocated / 1048576.0).ToString("F0")).Append("MB");
         TextBuilder.Append("  heap ").Append((heap / 1048576.0).ToString("F0")).Append("MB");
         TextBuilder.Append("  WS ").Append((workingSet / 1048576.0).ToString("F0")).Append("MB");
@@ -222,7 +224,7 @@ public sealed class MetricsSystem : ModSystem
                 if (!File.Exists(_logPath))
                 {
                     File.AppendAllText(_logPath,
-                        "time,fps,avg_ms,p95_ms,p99_ms,max_ms,update_ms,draw_ms,light_ms,gen0,gen1,gen2,alloc_mb_per_s,heap_mb,ws_mb,gfx_quality\n");
+                        "time,fps,avg_ms,p95_ms,p99_ms,max_ms,update_ms,draw_ms,light_ms,gen0,gen1,gen2,gc_pause_ms,alloc_mb_per_s,heap_mb,ws_mb,gfx_quality\n");
                 }
             }
 
@@ -237,12 +239,13 @@ public sealed class MetricsSystem : ModSystem
 
             long heap = GC.GetGCMemoryInfo().HeapSizeBytes;
             long workingSet = Process.GetCurrentProcess().WorkingSet64;
+            double gcPauseMs = GC.GetTotalPauseDuration().TotalMilliseconds;
 
             string line =
                 $"{DateTime.Now:O},{1000.0 / average:F1},{average:F3},{_p95:F3},{_p99:F3},{_sampleMax:F3}," +
                 $"{Main.upTimer:F3},{TimeLogger.GetDrawTotal():F3},{TimeLogger.GetLightingTotal():F3}," +
                 $"{GC.CollectionCount(0)},{GC.CollectionCount(1)},{GC.CollectionCount(2)}," +
-                $"{allocMbPerSecond:F3},{heap / 1048576.0:F1},{workingSet / 1048576.0:F1},{Main.gfxQuality:F3}\n";
+                $"{gcPauseMs:F1},{allocMbPerSecond:F3},{heap / 1048576.0:F1},{workingSet / 1048576.0:F1},{Main.gfxQuality:F3}\n";
 
             File.AppendAllText(_logPath, line);
         }
