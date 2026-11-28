@@ -51,7 +51,8 @@ Enable **Metrics overlay** and **Log metrics to CSV** in the LeekFix config. The
 <Saves>/LeekFix/metrics.csv
 ```
 
-Columns: FPS, average/p95/p99/max frame time, update/draw/lighting time, GC gen0/1/2,
+Columns: FPS, average/p95/p99/max frame time, update/draw/lighting time, per-phase update
+times (players, NPCs, gore, projectiles, items, dust, time, world), GC gen0/1/2, GC pause,
 allocation rate, heap, working set, and `gfxQuality`.
 
 For A/B runs:
