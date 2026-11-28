@@ -91,3 +91,44 @@ Update phases were small in all scenes:
 - Reduce background memory (Steam webhelper/opencode) and repeat: this should be the largest
   single stutter improvement on this machine.
 - Test a static tile chunk cache only after the memory baseline is controlled.
+
+## Second pass — targeted fixes
+
+After the first pass, the test profile was changed to:
+
+- Nitrate `ExperimentalTileRenderer = false`
+- Nitrate `UsesAsyncSceneMetrics = false`
+- LeekFix `TileLayerRefreshDivisor = 2` (8-draw tile cycle)
+- LeekFix `LightingUpdateDivisor = 2` (8-call lightmap cycle)
+- LeekFix `TrimGarbageOnWorldLoad = true`
+
+Measured effects:
+
+- **World-load GC: 2,300 MB → 1,607 MB** in one run (about 450 MB returned before entering
+  the world); an earlier run went 1,877 MB → 1,424 MB. This is one of the few things that
+  directly reduces the memory pressure causing swap.
+- With Nitrate's experimental renderer and async SceneMetrics off, the same spawn/forest
+  scene reached **~57–59 FPS at 85–100% gfxQuality**, versus ~49–52 FPS at 64–90% before.
+  Draw time was ~5.6–7.8 ms and lighting ~4.2–6.0 ms in these runs.
+- The tile/lighting divisor values were not reliably applied in the first run because the
+  per-world refresh did not run early enough; `OnWorldLoad` now reapplies them. Expect a
+  further reduction in draw/lighting, at the cost of visibly slower tile/light animation.
+- Memory still sits around 1.5–1.7 GB managed heap and 1.8–2.4 GB RSS. The **swap
+  bottleneck remains system-level**: the process cannot reclaim the world/engine arrays,
+  and other processes (Steam webhelper, opencode, desktop) keep the machine over RAM.
+
+### Process-level actions
+
+- Closing/limiting the Steam webhelper and opencode processes frees several hundred MB.
+- The biggest immediate fix on this 7.2 GB machine is reducing background memory and/or
+  adding RAM. No mod can safely unload Calamity/Thorium world/asset data.
+
+### Code changes from this pass
+
+- `TrimGarbageOnWorldLoad` (default on) — full GC after world load; measured ~450 MB saving.
+- `CompactLohOnWorldLoad` (default off) — optional LOH compaction.
+- `TileLayerRefreshDivisor` — opt-in visual tile refresh throttle.
+- `LightingUpdateDivisor` — opt-in visual lighting throttle.
+- `UseVanillaTileCacheAtMinZoom` — opt-in use of the existing cached tile path at 1.0×.
+- Nitrate compatibility note: its experimental renderer is **not** targeted; the test A/B
+  above suggests disabling it on this iGPU.

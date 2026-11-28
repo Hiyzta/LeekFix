@@ -25,11 +25,25 @@ public sealed class LeekConfig : ModConfig
     [DefaultValue(false)]
     public bool UseVanillaTileCacheAtMinZoom { get; set; }
 
+    [Range(1, 4)]
+    [DefaultValue(1)]
+    public int TileLayerRefreshDivisor { get; set; } = 1;
+
+    [Range(1, 4)]
+    [DefaultValue(1)]
+    public int LightingUpdateDivisor { get; set; } = 1;
+
     [DefaultValue(false)]
     public bool EnableSaveGuard { get; set; }
 
     [DefaultValue(false)]
     public bool UseLowLatencyGc { get; set; }
+
+    [DefaultValue(true)]
+    public bool TrimGarbageOnWorldLoad { get; set; } = true;
+
+    [DefaultValue(false)]
+    public bool CompactLohOnWorldLoad { get; set; }
 
     [Header("Diagnostics")]
     [DefaultValue(false)]
@@ -51,5 +65,7 @@ public sealed class LeekConfig : ModConfig
     {
         MapBudgetSystem.Refresh();
         VanillaTileCacheSystem.Refresh();
+        TileRefreshSystem.Refresh();
+        LightingThrottleSystem.Refresh();
     }
 }

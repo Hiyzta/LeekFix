@@ -34,6 +34,26 @@ Mods: {
 					Tooltip: Removes one redundant full-size memory copy when writing a world save. The saved bytes are unchanged, but save-time gains are still being benchmarked. Off by default; requires a reload to toggle.
 				}
 
+				TileLayerRefreshDivisor: {
+					Label: Tile layer refresh divisor (visual)
+					Tooltip: 1 = vanilla 4-draw cycle (≈15 Hz tiles at 60 FPS). 2 = 8-draw cycle (≈7.5 Hz), 3 = 12 draws, 4 = 16 draws. Reduces tile draw work but makes tile animation/refresh visibly slower. Entities/UI stay full rate. Off by default.
+				}
+
+				LightingUpdateDivisor: {
+					Label: Lighting refresh divisor (visual)
+					Tooltip: 1 = vanilla (lightmap every 4 draw calls, ≈15 Hz at 60 FPS). 2 = every 8 draws, 3 = every 12, 4 = every 16. Reduces lighting CPU work but makes moving lights update less often. Off by default.
+				}
+
+				TrimGarbageOnWorldLoad: {
+					Label: Clean up garbage after world load
+					Tooltip: Runs one full GC after the world finishes loading. Moves load-time garbage out of the way before gameplay; happens on the loading screen.
+				}
+
+				CompactLohOnWorldLoad: {
+					Label: Compact large-object heap after load (risky)
+					Tooltip: Additionally compacts the LOH during the world-load GC. Can reduce fragmentation/memory but may cause a long pause or OOM on low-RAM systems. Off by default.
+				}
+
 				UseLowLatencyGc: {
 					Label: Low-latency GC (experimental)
 					Tooltip: Uses SustainedLowLatency GC while in a world to reduce full-collection pauses. May increase memory use; risky on low-RAM systems. Off by default. Toggle between worlds.
@@ -99,6 +119,36 @@ Configs: {
 
 		MetricsLogIntervalSeconds: {
 			Label: Metrics Log Interval Seconds
+			Tooltip: ""
+		}
+
+		UseVanillaTileCacheAtMinZoom: {
+			Label: Use Vanilla Tile Cache At Min Zoom
+			Tooltip: ""
+		}
+
+		UseLowLatencyGc: {
+			Label: Use Low Latency Gc
+			Tooltip: ""
+		}
+
+		TileLayerRefreshDivisor: {
+			Label: Tile Layer Refresh Divisor
+			Tooltip: ""
+		}
+
+		LightingUpdateDivisor: {
+			Label: Lighting Update Divisor
+			Tooltip: ""
+		}
+
+		TrimGarbageOnWorldLoad: {
+			Label: Trim Garbage On World Load
+			Tooltip: ""
+		}
+
+		CompactLohOnWorldLoad: {
+			Label: Compact Loh On World Load
 			Tooltip: ""
 		}
 	}

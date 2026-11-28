@@ -16,5 +16,8 @@ public sealed class LeekFixMod : Mod
     {
         ModCompat.Detect(this);
         MapBudgetSystem.Refresh();
+        VanillaTileCacheSystem.Refresh();
+        TileRefreshSystem.Refresh();
+        LightingThrottleSystem.Refresh();
     }
 }

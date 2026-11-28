@@ -23,6 +23,11 @@ public sealed class VanillaTileCacheSystem : ModSystem
         Refresh();
     }
 
+    public override void OnWorldLoad()
+    {
+        Refresh();
+    }
+
     public override void Unload()
     {
         Restore();
